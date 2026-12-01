@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shagun Teotia | Data &amp; AI Engineer</title>
+<meta name="description" content="Data &amp; AI Engineer with 2+ years building data platforms, Kafka streaming pipelines and LLM applications." />
+<meta name="author" content="Shagun Teotia" />
+<meta property="og:title" content="Shagun Teotia | Data &amp; AI Engineer" />
+<meta property="og:description" content="Data &amp; AI Engineer with 2+ years of experience." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+<style>
+  :root{
+    --background:oklch(0.155 0.02 255);
+    --foreground:oklch(0.96 0.01 250);
+    --card:oklch(0.2 0.025 255);
+    --primary:oklch(0.82 0.13 190);
+    --primary-foreground:oklch(0.16 0.03 240);
+    --primary-glow:oklch(0.72 0.15 255);
+    --secondary:oklch(0.24 0.025 255);
+    --secondary-foreground:oklch(0.94 0.01 250);
+    --muted-foreground:oklch(0.72 0.03 255);
+    --border:oklch(0.8 0.03 255 / 0.13);
+    --destructive:oklch(0.65 0.2 25);
+    --chart-3:oklch(0.7 0.15 300);
+    --chart-4:oklch(0.8 0.15 85);
+    --gradient:linear-gradient(110deg,var(--primary-glow),var(--primary));
+    --radius:0.875rem;
+    --sans:"DM Sans",ui-sans-serif,system-ui,sans-serif;
+    --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);
+    background-color:var(--background);
+    color:var(--foreground);
+    line-height:1.6;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(ellipse at 80% -5%, color-mix(in oklab, var(--primary-glow) 22%, transparent), transparent 40%),
+      radial-gradient(ellipse at 0% 40%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 35%);
+    background-attachment:fixed;
+  }
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  .wrap{max-width:1152px;margin:0 auto;padding:0 20px}
+  .display{font-family:var(--display);letter-spacing:-0.02em;font-weight:600}
+  .muted{color:var(--muted-foreground)}
+  .text-gradient{background-image:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .grad-bg{background-image:var(--gradient)}
+  .card{border:1px solid var(--border);background:color-mix(in oklab,var(--card) 70%,transparent);border-radius:calc(var(--radius) + 8px)}
+  .tag{display:inline-block;border:1px solid var(--border);background:color-mix(in oklab,var(--secondary) 60%,transparent);color:var(--secondary-foreground);
+    border-radius:6px;padding:4px 10px;font-size:12px;line-height:1.4}
+  .eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;color:var(--primary)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:600;transition:.2s}
+  .btn-primary{background-image:var(--gradient);color:var(--primary-foreground);box-shadow:0 10px 30px -12px color-mix(in oklab,var(--primary-glow) 60%,transparent)}
+  .btn-primary:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--border);background:color-mix(in oklab,var(--card) 50%,transparent)}
+  .btn-ghost:hover{border-color:var(--primary)}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:99px;background:var(--primary);flex:none;margin-top:9px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);
+    background:color-mix(in oklab,var(--background) 75%,transparent);backdrop-filter:blur(14px)}
+  .bar{height:64px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-0.02em}
+  .brand span{color:var(--primary)}
+  .nav{display:flex;align-items:center;gap:32px;font-size:14px;color:var(--muted-foreground)}
+  .nav a:hover{color:var(--foreground)}
+  .burger{display:none;background:none;border:0;color:var(--foreground);cursor:pointer;padding:8px;border-radius:6px}
+  .mobile-nav{display:none;flex-direction:column;border-top:1px solid var(--border);padding:12px 20px}
+  .mobile-nav a{padding:10px 0;color:var(--muted-foreground)}
+  .mobile-nav a:hover{color:var(--foreground)}
+  .mobile-nav.open{display:flex}
+
+  /* section shell */
+  section{border-top:1px solid var(--border);scroll-margin-top:64px}
+  section:first-of-type{border-top:0}
+  .pad{padding:80px 0}
+  .head-row{display:flex;flex-direction:column;gap:16px;margin-bottom:40px}
+  .head-row h2{font-family:var(--display);font-size:34px;font-weight:600;letter-spacing:-0.02em;margin-top:12px}
+  .head-row p{max-width:440px;font-size:14px;color:var(--muted-foreground)}
+
+  /* hero */
+  .hero{position:relative}
+  .grid-bg{position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+    background-size:48px 48px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 30%,black,transparent 70%);
+    mask-image:radial-gradient(ellipse at 50% 30%,black,transparent 70%)}
+  .hero-grid{position:relative;display:grid;gap:48px;padding:80px 0}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);
+    background:color-mix(in oklab,var(--card) 60%,transparent);border-radius:99px;padding:6px 12px;
+    font-size:12px;font-weight:600;color:var(--primary)}
+  .pulse{width:8px;height:8px;border-radius:99px;background:var(--primary);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-family:var(--display);font-size:42px;font-weight:600;line-height:1.08;letter-spacing:-0.03em;margin-top:24px}
+  .lede{margin-top:24px;max-width:576px;font-size:16px;color:var(--muted-foreground)}
+  .lede strong{color:var(--foreground);font-weight:600}
+  .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+  .code-card{position:relative;border:1px solid var(--border);background:color-mix(in oklab,var(--card) 80%,transparent);
+    border-radius:calc(var(--radius) + 8px);padding:24px;box-shadow:0 25px 50px -12px rgb(0 0 0 / .5);overflow:hidden}
+  .code-card .glow{position:absolute;right:-64px;top:-64px;width:176px;height:176px;border-radius:99px;
+    background:color-mix(in oklab,var(--primary) 15%,transparent);filter:blur(48px)}
+  .code-top{position:relative;display:flex;justify-content:space-between;font-size:12px;color:var(--muted-foreground)}
+  .lights{display:flex;gap:6px}
+  .lights i{width:10px;height:10px;border-radius:99px;display:block}
+  .code-card pre{position:relative;margin-top:20px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:28px;color:var(--secondary-foreground)}
+  .code-card .k{color:var(--primary)} .code-card .v{color:var(--chart-3)}
+  .stat-grid{position:relative;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{border:1px solid var(--border);background:color-mix(in oklab,var(--background) 40%,transparent);border-radius:12px;padding:14px}
+  .stat b{display:block;font-family:var(--display);font-size:24px;font-weight:600}
+  .stat span{font-size:12px;color:var(--muted-foreground)}
+
+  /* about */
+  .about-grid{display:grid;gap:24px}
+  .about-copy{border:1px solid var(--border);background:color-mix(in oklab,var(--card) 70%,transparent);
+    border-radius:calc(var(--radius) + 8px);padding:28px;color:var(--muted-foreground)}
+  .about-copy p+p{margin-top:16px}
+  .about-cards{display:grid;gap:12px}
+  .about-card{display:flex;align-items:flex-start;gap:16px;border:1px solid var(--border);
+    background:color-mix(in oklab,var(--card) 50%,transparent);border-radius:12px;padding:16px}
+  .ico{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;
+    background:color-mix(in oklab,var(--primary) 10%,transparent);color:var(--primary);font-size:18px}
+  .about-card b{display:block;font-size:14px}
+  .about-card span{font-size:14px;color:var(--muted-foreground)}
+
+  /* experience */
+  .exp{border:1px solid var(--border);background:color-mix(in oklab,var(--card) 70%,transparent);
+    border-radius:calc(var(--radius) + 8px);padding:28px}
+  .exp-top{display:flex;flex-direction:column;gap:12px}
+  .exp-id{display:flex;gap:16px}
+  .exp-ico{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;
+    background-image:var(--gradient);color:var(--primary-foreground);font-size:20px}
+  .exp h3{font-family:var(--display);font-size:20px;font-weight:600}
+  .exp .org{font-size:14px;font-weight:600;color:var(--primary)}
+  .pill{width:fit-content;border:1px solid var(--border);border-radius:99px;padding:4px 12px;font-size:12px;color:var(--muted-foreground)}
+  .exp ul{margin-top:24px;display:grid;gap:12px}
+  .exp li{display:flex;gap:12px;font-size:14px;color:var(--muted-foreground)}
+
+  /* projects */
+  .featured{position:relative;overflow:hidden;border:1px solid color-mix(in oklab,var(--primary) 30%,transparent);
+    background:var(--card);border-radius:calc(var(--radius) + 12px);padding:28px}
+  .featured .glow{position:absolute;right:-96px;top:-96px;width:288px;height:288px;border-radius:99px;
+    background:color-mix(in oklab,var(--primary-glow) 15%,transparent);filter:blur(48px)}
+  .featured-in{position:relative;display:grid;gap:40px}
+  .chip{display:inline-block;background-image:var(--gradient);color:var(--primary-foreground);border-radius:99px;
+    padding:4px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em}
+  .label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary)}
+  .featured h3{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:-0.02em;margin-top:16px}
+  .featured .role{font-size:14px;color:var(--muted-foreground);margin-top:4px}
+  .featured .desc{margin-top:16px;color:var(--muted-foreground)}
+  .featured ul{margin-top:20px;display:grid;gap:12px}
+  .featured li{display:flex;gap:12px;font-size:14px;color:var(--muted-foreground)}
+  .tags{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+  .big-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+  .big-stat{border:1px solid var(--border);background:color-mix(in oklab,var(--background) 50%,transparent);
+    border-radius:calc(var(--radius) + 8px);padding:20px;text-align:center}
+  .big-stat b{display:block;font-family:var(--display);font-size:36px;font-weight:700;
+    background-image:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .big-stat span{display:block;margin-top:4px;font-size:12px;color:var(--muted-foreground)}
+  .cards{margin-top:24px;display:grid;gap:24px}
+  .pcard{display:flex;flex-direction:column;border:1px solid var(--border);
+    background:color-mix(in oklab,var(--card) 70%,transparent);border-radius:calc(var(--radius) + 8px);padding:24px;transition:.2s}
+  .pcard:hover{transform:translateY(-4px);border-color:color-mix(in oklab,var(--primary) 40%,transparent)}
+  .pcard h3{font-family:var(--display);font-size:20px;font-weight:600;margin-top:12px}
+  .pcard .desc{margin-top:12px;font-size:14px;color:var(--muted-foreground)}
+  .pcard ul{margin-top:16px;display:grid;gap:8px}
+  .pcard li{display:flex;gap:10px;font-size:14px;color:var(--muted-foreground)}
+  .pcard li .dot{width:4px;height:4px;margin-top:9px}
+  .pcard .tags{margin-top:auto;padding-top:20px}
+
+  /* skills */
+  .skill-grid{display:grid;gap:16px}
+  .skill{border:1px solid var(--border);background:color-mix(in oklab,var(--card) 60%,transparent);
+    border-radius:calc(var(--radius) + 8px);padding:24px}
+  .skill h3{font-family:var(--display);font-size:16px;font-weight:600}
+  .skill .tags{margin-top:16px;margin-bottom:0}
+  .edu{margin-top:24px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;
+    border:1px solid var(--border);background:color-mix(in oklab,var(--card) 60%,transparent);
+    border-radius:calc(var(--radius) + 8px);padding:24px}
+  .edu-id{display:flex;align-items:center;gap:16px}
+  .edu b{display:block;font-family:var(--display);font-size:16px;font-weight:600}
+  .edu span{font-size:14px;color:var(--muted-foreground)}
+
+  /* contact */
+  .contact{position:relative;overflow:hidden;border:1px solid var(--border);background:var(--card);
+    border-radius:calc(var(--radius) + 12px);padding:32px}
+  .contact .glow{position:absolute;bottom:-96px;left:-64px;width:288px;height:288px;border-radius:99px;
+    background:color-mix(in oklab,var(--primary) 15%,transparent);filter:blur(48px)}
+  .contact-in{position:relative;display:grid;gap:32px}
+  .contact h2{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-0.02em;margin-top:12px}
+  .contact p.lead{margin-top:16px;max-width:512px;color:var(--muted-foreground)}
+  .links{display:grid;gap:12px}
+  .link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;
+    border:1px solid var(--border);background:color-mix(in oklab,var(--background) 50%,transparent);
+    border-radius:12px;padding:16px;transition:.2s}
+  .link:hover{border-color:var(--primary)}
+  .link .ico{width:auto;height:auto;background:none;font-size:16px}
+  .link span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .link .arr{color:var(--muted-foreground);font-size:14px}
+
+  footer{border-top:1px solid var(--border)}
+  .foot{display:flex;flex-direction:column;gap:8px;padding:24px 0;font-size:12px;color:var(--muted-foreground)}
+
+  /* responsive */
+  @media (min-width:640px){
+    h1{font-size:60px} .lede{font-size:18px}
+    .head-row h2{font-size:40px}
+    .pad{padding:112px 0}
+    .hero-grid{padding:112px 0}
+    .about-copy,.exp{padding:32px}
+    .featured{padding:40px}
+    .big-stat b{font-size:44px}
+    .contact{padding:48px}
+    .contact h2{font-size:36px}
+    .foot{flex-direction:row;justify-content:space-between}
+    .edu{flex-direction:row;align-items:center;justify-content:space-between}
+  }
+  @media (min-width:768px){
+    .cards{grid-template-columns:1fr 1fr}
+    .skill-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:900px){
+    .head-row{flex-direction:row;align-items:flex-end;justify-content:space-between}
+    .about-grid{grid-template-columns:1.25fr .75fr}
+    .exp-top{flex-direction:row;align-items:flex-start;justify-content:space-between}
+    .featured-in{grid-template-columns:1.3fr 1fr}
+    .cards{grid-template-columns:1fr 1fr 1fr}
+    .skill-grid{grid-template-columns:1fr 1fr 1fr}
+    .contact-in{grid-template-columns:1.4fr 1fr;align-items:center}
+  }
+  @media (min-width:1024px){
+    .hero-grid{grid-template-columns:1.35fr .9fr;align-items:center}
+  }
+  @media (max-width:767px){
+    .nav,.bar .btn{display:none}
+    .burger{display:block}
+  }
+  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:0}
+  @media print{
+    html{background:#0d1117}
+    *{box-sizing:border-box}
+    main,footer{padding:12mm 13mm 0}
+    .print-name{display:flex!important}
+    html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background-attachment:scroll}
+    body{background:#0d1117;background-image:none;color:#e8edf2}
+    header,.burger,.mobile-nav,.cta,.grid-bg{display:none!important}
+    .wrap{max-width:100%;padding:0;margin:0}
+    section{border-top:0;break-inside:auto}
+    .pad{padding:22px 0}
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;padding:0 0 20px}
+    .about-grid{grid-template-columns:1.25fr .75fr}
+    .featured-in{grid-template-columns:1.3fr 1fr}
+    .cards{grid-template-columns:1fr 1fr 1fr}
+    .skill-grid{grid-template-columns:1fr 1fr 1fr}
+    .contact-in{grid-template-columns:1.4fr 1fr;align-items:center}
+    .exp-top{flex-direction:row;align-items:flex-start;justify-content:space-between}
+    .head-row{flex-direction:row;align-items:flex-end;justify-content:space-between}
+    .pcard,.skill,.exp,.about-copy,.featured,.edu,.contact,.stat,.big-stat,.about-card,.code-card,.link{break-inside:avoid}
+    .pcard:hover{transform:none}
+    h1{font-size:30px} .lede{font-size:12.5px;margin-top:14px}
+    .badge{font-size:10.5px;padding:4px 10px}
+    .head-row h2{font-size:23px} .contact h2{font-size:21px}
+    .featured h3{font-size:18px} .pcard h3{font-size:14.5px}
+    .big-stat b{font-size:23px} .big-stat span{font-size:10.5px}
+    .big-stat{padding:14px}
+    .featured,.exp,.about-copy,.contact,.pcard,.skill{padding:16px}
+    .featured ul,.exp ul{gap:7px}
+    .featured li,.exp li,.pcard li,.pcard .desc,.about-card span,.about-copy p,.skill .tag,.tag,.label,.chip,.pill,.desc,.role{font-size:11px}
+    .about-copy p+p{margin-top:10px}
+    .code-card{padding:14px}
+    .code-card pre{font-size:10.5px;line-height:21px;overflow:visible}
+    .stat-grid{margin-top:12px;gap:8px}
+    .stat{padding:9px}
+    .stat b{font-size:15px}
+    .stat span{font-size:9.5px}
+    .contact p.lead{font-size:11.5px}
+    .link{padding:10px}
+    .link span{font-size:11.5px}
+    .foot{padding:14px 0;font-size:10px}
+    .eyebrow{font-size:10.5px}
+    .head-row p{font-size:11.5px}
+    .head-row{margin-bottom:22px;break-after:avoid}
+    #experience,#skills{break-before:page;padding-top:12mm}
+    #projects .cards{break-before:page;padding-top:12mm}
+  }
+.print-name{display:none;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px;margin-bottom:6px;font-family:'Space Grotesk',sans-serif}.print-name b{font-size:20px}.print-name b span{color:#5ee0e0}.print-name small{font-size:11px;color:#9aa7b4}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="#home" class="brand">Shagun<span> Teotia</span></a>
+    <nav class="nav">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary">Let's connect <span aria-hidden="true">↗</span></a>
+    <button class="burger" aria-label="Toggle menu" onclick="document.getElementById('mnav').classList.toggle('open')">☰</button>
+  </div>
+  <nav class="mobile-nav" id="mnav">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="home">
+  <div class="print-name"><b>Shagun<span> Teotia</span></b><small>shagunteotia4@gmail.com · +91 98978 72263</small></div>
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge"><span class="pulse"></span> Open to new opportunities</div>
+        <h1>Data Engineer turning raw data into <span class="text-gradient">reliable, intelligent systems.</span></h1>
+        <p class="lede">I'm <strong>Shagun Teotia</strong> — a Data &amp; AI Engineer with <strong>2+ years</strong> of experience building streaming pipelines, no-code analytics platforms and LLM-powered applications at Varaisys Pvt. Ltd.</p>
+        <div class="cta">
+          <a href="#projects" class="btn btn-primary">View my work <span aria-hidden="true">↘</span></a>
+          <a href="mailto:shagunteotia4@gmail.com" class="btn btn-ghost">✉ Email me</a>
+        </div>
+      </div>
+      <aside class="code-card">
+        <div class="glow"></div>
+        <div class="code-top">
+          <span class="lights"><i style="background:color-mix(in oklab,var(--destructive) 70%,transparent)"></i><i style="background:color-mix(in oklab,var(--chart-4) 70%,transparent)"></i><i style="background:color-mix(in oklab,var(--primary) 70%,transparent)"></i></span>
+          <span style="font-family:var(--mono)">engineer.py</span>
+        </div>
+<pre><span class="v">engineer</span> = {
+  <span class="k">"name"</span>: "Shagun Teotia",
+  <span class="k">"role"</span>: "Data Engineer",
+  <span class="k">"stack"</span>: ["Kafka", "Python",
+            "PostgreSQL", "LLMs"],
+}</pre>
+        <div class="stat-grid">
+          <div class="stat"><b>2+</b><span>Years experience</span></div>
+          <div class="stat"><b>4+</b><span>Production projects</span></div>
+          <div class="stat"><b>52</b><span>ML algorithms shipped</span></div>
+          <div class="stat"><b>90</b><span>Chart types built</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap pad">
+      <div class="head-row">
+        <div><p class="eyebrow">About</p><h2 class="display">Engineering with purpose.</h2></div>
+        <p>Data engineering, backend systems and applied AI — focused on solutions that hold up in production.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I'm a Data &amp; AI Engineer with 2+ years at Varaisys Pvt. Ltd. My work spans real-time streaming with Apache Kafka, end-to-end data pipelines, analytics platforms and LLM-powered applications.</p>
+          <p>Most recently I've been building UDH 2.0 — a no-code platform that takes users from raw data to dashboards and machine learning, with full lineage, audit trails and secure self-hosted deployment.</p>
+          <p>I care about traceable data, observable pipelines and systems that make complex workflows simple for the people who use them.</p>
+        </div>
+        <div class="about-cards">
+          <div class="about-card"><span class="ico">🗄</span><div><b>Data Engineering</b><span>Kafka, ETL, lineage, PostgreSQL</span></div></div>
+          <div class="about-card"><span class="ico">🖥</span><div><b>Backend &amp; APIs</b><span>Python, Django, FastAPI</span></div></div>
+          <div class="about-card"><span class="ico">✦</span><div><b>Applied AI</b><span>LLMs, RAG, agentic workflows</span></div></div>
+          <div class="about-card"><span class="ico">🛡</span><div><b>Secure delivery</b><span>Docker, Kubernetes, RBAC</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap pad">
+      <div class="head-row">
+        <div><p class="eyebrow">Career</p><h2 class="display">Experience.</h2></div>
+        <p>2+ years of hands-on engineering across data platforms and AI-driven products.</p>
+      </div>
+      <div class="exp">
+        <div class="exp-top">
+          <div class="exp-id">
+            <span class="exp-ico">💼</span>
+            <div>
+              <h3>Data Engineer · Associate Software Engineer</h3>
+              <p class="org">Varaisys Pvt. Ltd. · Noida</p>
+            </div>
+          </div>
+          <span class="pill">2024 — Present</span>
+        </div>
+        <ul>
+          <li><span class="dot"></span>Data Engineer on UDH 2.0, a no-code analytics &amp; ML platform — built bidirectional Kafka integration, end-to-end data lineage and audit trails, and role-based secure workspaces.</li>
+          <li><span class="dot"></span>Designed an end-to-end CDR pipeline: Kafka ingestion, Python transformation, MinIO storage, Superset dashboards and Grafana monitoring.</li>
+          <li><span class="dot"></span>Engineered a dual-portal AI interview platform with LLM-based conversational assessment, structured reports and email notifications.</li>
+          <li><span class="dot"></span>Developed an agentic medical assistant with GPT-4o, multi-turn memory, SQL knowledge retrieval and Azure Communication Services alerts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap pad">
+      <div class="head-row">
+        <div><p class="eyebrow">Selected work</p><h2 class="display">Projects.</h2></div>
+        <p>Platforms and pipelines I've designed and shipped in production.</p>
+      </div>
+
+      <article class="featured">
+        <div class="glow"></div>
+        <div class="featured-in">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+              <span class="chip">Featured</span><span class="label">Data platform · Varaisys Pvt. Ltd.</span>
+            </div>
+            <h3>UDH 2.0 — No-Code Data Analytics &amp; ML Platform</h3>
+            <p class="role">Role: Data Engineer</p>
+            <p class="desc">A browser-based no-code platform covering the full workflow from data ingestion to dashboards and machine learning.</p>
+            <ul>
+              <li><span class="dot"></span>Integrated Apache Kafka in both directions: topics feed datasets and live dashboards, and pipelines publish new rows or the latest value per key back to topics.</li>
+              <li><span class="dot"></span>Implemented end-to-end data lineage and audit trails, so every number can be traced from source to chart — supporting debugging and compliance.</li>
+              <li><span class="dot"></span>Built role-based workspaces and signed model files for secure, regulated and self-hosted deployments.</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Apache Kafka</span><span class="tag">Docker</span><span class="tag">PostgreSQL</span></div>
+          </div>
+          <div class="big-stats">
+            <div class="big-stat"><b>33</b><span>Connection types</span></div>
+            <div class="big-stat"><b>45</b><span>Pipeline steps</span></div>
+            <div class="big-stat"><b>52</b><span>ML algorithms</span></div>
+            <div class="big-stat"><b>90</b><span>Chart types</span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="cards">
+        <article class="pcard">
+          <span class="label">Data engineering · Observability</span>
+          <h3>End-to-End CDR Data Pipeline</h3>
+          <p class="desc">Moves high-volume CDR data through ingestion, processing, storage, analytics and operational monitoring.</p>
+          <ul>
+            <li><span class="dot"></span>Apache Kafka ingestion with Python-based cleaning and transformation.</li>
+            <li><span class="dot"></span>Processed data stored in MinIO and explored through Apache Superset dashboards.</li>
+            <li><span class="dot"></span>Grafana monitoring for real-time pipeline health and performance.</li>
+          </ul>
+          <div class="tags"><span class="tag">Apache Kafka</span><span class="tag">MinIO</span><span class="tag">Superset</span><span class="tag">Grafana</span></div>
+        </article>
+        <article class="pcard">
+          <span class="label">Conversational AI · LLM apps</span>
+          <h3>AI Interview Platform</h3>
+          <p class="desc">Dual-portal platform for candidates and HR with LLM-powered automated interviews and structured evaluations.</p>
+          <ul>
+            <li><span class="dot"></span>LLM APIs for conversational assessment and report generation.</li>
+            <li><span class="dot"></span>Prompt engineering to improve response analysis and scoring.</li>
+            <li><span class="dot"></span>SMTP email for scheduling, notifications and report delivery.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">LLM APIs</span><span class="tag">Prompt Engineering</span><span class="tag">SMTP</span></div>
+        </article>
+        <article class="pcard">
+          <span class="label">Agentic AI · Healthcare</span>
+          <h3>Agentic Medical Assistant</h3>
+          <p class="desc">Context-aware healthcare chatbot built for multi-turn conversations and structured information retrieval.</p>
+          <ul>
+            <li><span class="dot"></span>GPT-4o for conversational AI and decision workflows.</li>
+            <li><span class="dot"></span>Conversational memory with real-time SQL-based knowledge retrieval.</li>
+            <li><span class="dot"></span>Prescription analysis and automated SMS/email notifications.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">GPT-4o</span><span class="tag">SQL</span><span class="tag">Azure Communication Services</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap pad">
+      <div class="head-row"><div><p class="eyebrow">Toolkit</p><h2 class="display">Technical skills.</h2></div></div>
+      <div class="skill-grid">
+        <div class="skill"><h3>Data Engineering</h3><div class="tags"><span class="tag">Apache Kafka</span><span class="tag">ETL Pipelines</span><span class="tag">Data Lineage</span><span class="tag">MinIO</span><span class="tag">Data Warehousing</span><span class="tag">Data Cleaning</span><span class="tag">SQL</span></div></div>
+        <div class="skill"><h3>Analytics &amp; Observability</h3><div class="tags"><span class="tag">Apache Superset</span><span class="tag">Grafana</span><span class="tag">Dashboards</span><span class="tag">Monitoring</span></div></div>
+        <div class="skill"><h3>Backend</h3><div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span></div></div>
+        <div class="skill"><h3>AI &amp; Data Science</h3><div class="tags"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Agentic AI</span><span class="tag">Prompt Engineering</span><span class="tag">Embeddings</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">ML</span></div></div>
+        <div class="skill"><h3>Databases</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span></div></div>
+        <div class="skill"><h3>DevOps &amp; Tools</h3><div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">Git</span><span class="tag">GitHub</span></div></div>
+      </div>
+      <div class="edu">
+        <div class="edu-id">
+          <span class="ico">🎓</span>
+          <div><b>B.Tech — Computer Science &amp; Engineering</b><span>IMS Engineering College, Ghaziabad</span></div>
+        </div>
+        <span class="pill">2024</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap pad">
+      <div class="contact">
+        <div class="glow"></div>
+        <div class="contact-in">
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2>Let's build something meaningful.</h2>
+            <p class="lead">Open to Data Engineering and AI roles, collaborations and conversations about data platforms.</p>
+          </div>
+          <div class="links">
+            <a class="link" href="mailto:shagunteotia4@gmail.com"><span class="ico">✉</span><span>shagunteotia4@gmail.com</span><span class="arr">↗</span></a>
+            <a class="link" href="https://www.linkedin.com/in/shagunteotia/" target="_blank" rel="noreferrer"><span class="ico">in</span><span>linkedin.com/in/shagunteotia</span><span class="arr">↗</span></a>
+            <a class="link" href="tel:+919897872263"><span class="ico">☎</span><span>+91 98978 72263</span><span class="arr">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Shagun Teotia</span>
+    <span>Data Engineering · AI · Software Development</span>
+  </div>
+</footer>
+</body>
+</html>
